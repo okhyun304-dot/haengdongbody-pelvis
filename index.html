@@ -110,6 +110,11 @@
 
   .seek{display:flex;justify-content:space-between;align-items:center;width:100%;padding:.85rem 1rem;margin:.2rem 0 .8rem;background:var(--brand-pale);border:1px solid var(--line);border-radius:6px;color:var(--brand-dark);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
   .seek small{font-weight:600;color:var(--muted)}
+  .vw{position:relative;border-radius:6px;overflow:hidden;background:#000}
+  .vw video.video{border-radius:0}
+  .vw .cap{position:absolute;left:0;right:0;bottom:13%;text-align:center;pointer-events:none;padding:0 .8rem}
+  .vw .cap span{display:inline-block;background:rgba(0,0,0,.62);color:#fff;font-size:.86rem;line-height:1.45;padding:.12rem .5rem;border-radius:3px;font-weight:600}
+  @media(min-width:700px){.vw .cap span{font-size:1.05rem}}
   video.video{display:block;width:100%;background:#000;object-fit:contain}
   /* 기록 */
   .check{display:grid;gap:.7rem;margin-top:1.6rem}
@@ -310,6 +315,18 @@
     ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});
     links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
   },{passive:true});
+</script>
+<script>
+document.querySelectorAll('video.video').forEach(function(v){
+  var w=document.createElement('div');w.className='vw';v.parentNode.insertBefore(w,v);w.appendChild(v);
+  var c=document.createElement('div');c.className='cap';w.appendChild(c);
+  var t=v.textTracks[0];if(!t)return;t.mode='hidden';
+  function show(){var a=[].slice.call(t.activeCues||[]).map(function(q){return q.text}).join(' ');c.innerHTML=a?'<span></span>':'';if(a)c.firstChild.textContent=a;}
+  t.addEventListener('cuechange',show);
+  function fs(on){t.mode=on?'showing':'hidden';c.style.display=on?'none':'';}
+  v.addEventListener('webkitbeginfullscreen',function(){fs(true)});v.addEventListener('webkitendfullscreen',function(){fs(false)});
+  document.addEventListener('fullscreenchange',function(){fs(document.fullscreenElement===v||document.fullscreenElement===w)});
+});
 </script>
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('.seek');if(!b)return;var v=b.closest('.ex').querySelector('video'),t=+b.dataset.t;

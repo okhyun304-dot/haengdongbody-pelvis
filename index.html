@@ -108,12 +108,26 @@
   .video.sm .play{width:48px;height:48px}
   .video.sm .play::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
 
-  .vw{position:relative;border-radius:6px;overflow:hidden;background:#000}
-  .vw video.video{border-radius:0}
-  .vw .cap{position:absolute;left:0;right:0;bottom:13%;text-align:center;pointer-events:none;padding:0 .5rem}
-  .vw .cap span{display:inline;background:rgba(0,0,0,.66);color:#fff;font-size:.9rem;line-height:1.65;white-space:nowrap;padding:.05rem .3rem;border-radius:2px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-  @media(min-width:700px){.vw .cap span{font-size:1.15rem}}
-  video.video{display:block;width:100%;background:#000;object-fit:contain}
+  .pills{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .4rem}
+  .pill{font-size:.8rem;font-weight:700;padding:.2rem .7rem;border-radius:999px;background:var(--brand-pale);color:var(--brand)}
+  .step{display:flex;flex-direction:column;gap:1rem;padding-top:1.8rem;margin-top:1.8rem;border-top:1px solid var(--line)}
+  .step-head{display:flex;gap:.8rem;align-items:baseline}
+  .step-head .n{font-size:1.9rem;font-weight:300;color:var(--brand);font-variant-numeric:tabular-nums;min-width:2.4rem}
+  .step-head h4{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+  .step-head p{margin:.1rem 0 0;color:var(--muted);font-size:.85rem}
+  .step video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
+  .capt{margin:-.4rem 0 0;font-size:.8rem;color:var(--muted)}
+  ol.do{list-style:none;margin:0;padding:0}
+  ol.do li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  ol.do li:last-child{border-bottom:0}
+  ol.do .k{width:26px;height:26px;border-radius:50%;background:var(--brand-pale);color:var(--brand);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+  ol.do strong{display:block;font-size:1.02rem;line-height:1.5;color:var(--ink)}
+  ol.do small{display:block;color:var(--ink-2);font-size:.88rem;margin-top:.15rem}
+  .chk{background:var(--brand-pale);border-left:3px solid var(--brand);border-radius:0 8px 8px 0;padding:.9rem 1.1rem}
+  .avoid{background:var(--warn-pale);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:.9rem 1.1rem}
+  .chk h5,.avoid h5{margin:0 0 .2rem;font-size:.72rem;letter-spacing:.1em;font-weight:800}
+  .chk h5{color:var(--brand)} .avoid h5{color:var(--warn)}
+  .chk p,.avoid p{margin:0;font-size:.95rem}
   /* 기록 */
   .check{display:grid;gap:.7rem;margin-top:1.6rem}
   .check label{display:flex;gap:.9rem;align-items:center;padding:1rem 1.2rem;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:.97rem;font-weight:600;color:var(--ink-2)}
@@ -178,8 +192,8 @@
     <h2 class="big">오늘의 운동</h2>
     <p class="lead">위에서부터 순서대로 하시면 됩니다.</p>
     <div class="list">
-      <a class="item" href="#ex1"><span class="no">01</span><span><b>누워서 코어 잡기</b><small>5분 안팎 · 가장 먼저</small></span><span class="go">›</span></a>
-      <a class="item" href="#ex2"><span class="no">02</span><span><b>데드버그</b><small>코어 잡기 다음</small></span><span class="go">›</span></a>
+      <a class="item" href="#ex1"><span class="no">01</span><span><b>누워서 코어 잡기</b><small>4단계 · 가장 먼저</small></span><span class="go">›</span></a>
+      <a class="item" href="#ex2"><span class="no">02</span><span><b>데드버그</b><small>4단계 · 코어 잡기 다음</small></span><span class="go">›</span></a>
     </div>
   </div>
 </section>
@@ -190,79 +204,111 @@
       <div class="no">MOVE 01</div>
       <h3>누워서 코어 잡기</h3>
       <p class="one">배꼽을 등 쪽으로 붙이는 힘, 배 가로근을 잡는 연습입니다. 모든 운동의 첫 단계입니다.</p>
-      <div class="full">
-        <div class="lab">처음부터 끝까지 한 번에 보기</div>
-        <video class="video" controls playsinline preload="metadata" src="video/ex1-full.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex1-full.vtt" default></video>
-      </div>
-      <div class="stats"><div><b>30초</b><span>유지 연습</span></div><div><b>계속</b><span>힘을 풀지 않기</span></div></div>
-      <div class="lab segs-h">구간별로 따라하기 <small>· 하나씩 보고 따라 해 보세요</small></div>
-      <div class="segs">
-        <div class="seg">
-          <div class="sh"><span class="sn">STEP 01</span><span class="st">0:00 – 0:33</span></div>
-          <video class="video sm" controls playsinline preload="metadata" src="video/ex1-s1.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex1-s1.vtt" default></video>
-          <h4>편하게 눕고, 척추를 바르게 맞추기</h4>
-          <p>침대나 매트에 편하게 누워주세요. 명치를 대각선 위쪽으로 살짝 올린다고 생각하면, 날개뼈와 등 전체가 바닥에 닿습니다. 등이 넓게 바닥에 닿은 상태에서 시작합니다.</p>
-        </div>
-        <div class="seg">
-          <div class="sh"><span class="sn">STEP 02</span><span class="st">0:33 – 0:44</span></div>
-          <video class="video sm" controls playsinline preload="metadata" src="video/ex1-s2.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex1-s2.vtt" default></video>
-          <h4>숨을 들이마시고 내쉬어 보기</h4>
-          <p>이 자세에서 숨을 들이마시면 배가 같이 늘어납니다. 숨을 내쉬면 배가 다시 쭉 들어갑니다.</p>
-        </div>
-        <div class="seg">
-          <div class="sh"><span class="sn">STEP 03</span><span class="st">0:44 – 1:21</span></div>
-          <video class="video sm" controls playsinline preload="metadata" src="video/ex1-s3.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex1-s3.vtt" default></video>
-          <h4>배꼽을 등 쪽으로 붙이기</h4>
-          <p>밥을 많이 먹어 나온 배를 숨긴다고 생각하고, 배꼽을 안으로 넣어 등 쪽에 붙이세요. 배 앞쪽뿐 아니라 옆구리까지 힘이 들어올 정도로 배꼽을 등 쪽으로 딱 내리고, 그 힘을 유지합니다.</p>
-        </div>
-        <div class="seg">
-          <div class="sh"><span class="sn">STEP 04</span><span class="st">1:21 – 2:10</span></div>
-          <video class="video sm" controls playsinline preload="metadata" src="video/ex1-s4.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex1-s4.vtt" default></video>
-          <h4>힘을 유지한 채로 숨 쉬기</h4>
-          <p>힘을 유지하면 숨이 갈비뼈(흉곽)에서만 쉬어집니다. 숨을 쉴 때도 배 가로근의 힘을 계속 유지하세요. 출산으로 배가 늘어나 이 근육이 약해져 있어서, 이것만 해도 30초가 힘들 수 있습니다. 이 힘을 유지하는 것이 첫 번째 운동입니다.</p>
-        </div>
-      </div>
-      <div class="same good"><p>숨을 쉬어도 배에서 힘이 풀리지 않고, 갈비뼈에서만 숨이 쉬어지면 잘하고 있는 겁니다.</p></div>
+      <div class="pills"><span class="pill">30초 유지</span></div>
+      <section class="step" aria-label="1단계 편하게 눕고 척추 맞추기">
+        <div class="step-head"><span class="n">01</span><div><h4>편하게 눕고 척추 맞추기</h4><p>시작 자세</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex1-s1.jpg"><source src="clips/ex1-s1.mp4" type="video/mp4"></video>
+        <p class="capt">편하게 눕고 척추 맞추기 · 33초</p>
+        <ol class="do">
+          <li><span class="k">1</span><div><strong>침대나 매트에 편하게 눕습니다.</strong></div></li>
+          <li><span class="k">2</span><div><strong>명치를 대각선 위쪽으로 살짝 올린다고 생각합니다.</strong><small>날개뼈와 등 전체가 바닥에 닿습니다.</small></div></li>
+          <li><span class="k">3</span><div><strong>등이 바닥에 넓게 닿은 상태로 시작합니다.</strong></div></li>
+        </ol>
+        <div class="chk"><h5>다음 단계 전 확인</h5><p>날개뼈와 등 전체가 바닥에 닿아 있습니다.</p></div>
+      </section>
+      <section class="step" aria-label="2단계 숨 들이마시고 내쉬기">
+        <div class="step-head"><span class="n">02</span><div><h4>숨 들이마시고 내쉬기</h4><p>호흡 확인</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex1-s2.jpg"><source src="clips/ex1-s2.mp4" type="video/mp4"></video>
+        <p class="capt">숨 들이마시고 내쉬기 · 11초</p>
+        <ol class="do">
+          <li><span class="k">1</span><div><strong>숨을 들이마십니다.</strong><small>배가 같이 늘어납니다.</small></div></li>
+          <li><span class="k">2</span><div><strong>숨을 내쉽니다.</strong><small>배가 다시 쭉 들어갑니다.</small></div></li>
+        </ol>
+        <div class="chk"><h5>다음 단계 전 확인</h5><p>숨을 쉴 때 배가 늘었다가 들어갑니다.</p></div>
+      </section>
+      <section class="step" aria-label="3단계 배꼽을 등에 붙이기">
+        <div class="step-head"><span class="n">03</span><div><h4>배꼽을 등에 붙이기</h4><p>배 가로근 잡기</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex1-s3.jpg"><source src="clips/ex1-s3.mp4" type="video/mp4"></video>
+        <p class="capt">배꼽을 등에 붙이기 · 37초</p>
+        <ol class="do">
+          <li><span class="k">1</span><div><strong>배꼽을 안으로 넣어 등 쪽에 붙인다는 느낌으로 힘을 줍니다.</strong><small>나온 배를 숨긴다고 생각하면 쉽습니다.</small></div></li>
+          <li><span class="k">2</span><div><strong>배 앞쪽뿐 아니라 옆구리까지 힘이 들어오게 합니다.</strong></div></li>
+          <li><span class="k">3</span><div><strong>배꼽을 등 쪽으로 딱 내리고, 그 힘을 유지합니다.</strong></div></li>
+        </ol>
+        <div class="chk"><h5>다음 단계 전 확인</h5><p>옆구리까지 힘이 들어와 있습니다.</p></div>
+      </section>
+      <section class="step" aria-label="4단계 힘을 유지한 채 숨 쉬기">
+        <div class="step-head"><span class="n">04</span><div><h4>힘을 유지한 채 숨 쉬기</h4><p>핵심 단계</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex1-s4.jpg"><source src="clips/ex1-s4.mp4" type="video/mp4"></video>
+        <p class="capt">힘을 유지한 채 숨 쉬기 · 50초</p>
+        <ol class="do">
+          <li><span class="k">1</span><div><strong>힘을 유지한 채 숨을 쉽니다.</strong><small>갈비뼈(흉곽)에서만 숨이 쉬어집니다.</small></div></li>
+          <li><span class="k">2</span><div><strong>숨을 쉴 때도 배 가로근의 힘을 계속 유지합니다.</strong></div></li>
+          <li><span class="k">3</span><div><strong>30초 정도 유지하는 연습을 합니다.</strong><small>출산으로 배가 늘어나 이 근육이 약해져 있어서, 30초도 힘들 수 있습니다.</small></div></li>
+        </ol>
+        <div class="chk"><h5>다음 단계 전 확인</h5><p>숨을 쉬어도 힘이 풀리지 않고, 갈비뼈에서만 숨이 쉬어집니다.</p></div>
+      </section>
+      <section class="step" aria-label="전체 영상">
+        <div class="step-head"><span class="n">▶</span><div><h4>전체 영상 한 번에 보기</h4><p>01~04단계를 이어 붙인 영상 · 2분 11초</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex1-full.jpg"><source src="clips/ex1-full.mp4" type="video/mp4"></video>
+      </section>
       <div class="stop"><b>이럴 땐 멈추세요</b><br>통증이 생기면 바로 쉬고, 계속되면 진료를 받으세요.</div>
     </div>
-
     <div class="ex" id="ex2">
       <div class="no">MOVE 02</div>
       <h3>데드버그</h3>
-      <p class="one">코어 힘을 유지한 채 다리를 한쪽씩 내렸다 올리는 운동입니다. 횟수와 세트 수는 상관없이, 할 수 있는 만큼 하세요.</p>
-      <div class="full">
-        <div class="lab">처음부터 끝까지 한 번에 보기</div>
-        <video class="video" controls playsinline preload="metadata" src="video/ex2-full.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex2-full.vtt" default></video>
-      </div>
-      <div class="stats"><div><b>가능한 만큼</b><span>횟수 · 세트</span></div><div><b>점점 늘리기</b><span>개수를 늘려 가세요</span></div></div>
-      <div class="lab segs-h">구간별로 따라하기 <small>· 하나씩 보고 따라 해 보세요</small></div>
-      <div class="segs">
-        <div class="seg">
-          <div class="sh"><span class="sn">STEP 01</span><span class="st">0:00 – 0:31</span></div>
-          <video class="video sm" controls playsinline preload="metadata" src="video/ex2-s1.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex2-s1.vtt" default></video>
-          <h4>두 발을 올리고 코어 잡기</h4>
-          <p>두 발을 무릎 90도로 같이 올리세요. 앞에서 한 것처럼 등을 바닥에 넓게 대고, 배꼽을 등 쪽으로 붙인 채 힘을 유지합니다. 숨을 쉬어 보면 흉곽에서만 호흡이 됩니다.</p>
-        </div>
-        <div class="seg">
-          <div class="sh"><span class="sn">STEP 02</span><span class="st">0:31 – 1:51</span></div>
-          <video class="video sm" controls playsinline preload="metadata" src="video/ex2-s2.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex2-s2.vtt" default></video>
-          <h4>한 발씩 내렸다 올리기</h4>
-          <p>힘을 유지한 채 오른발부터 내립니다. 발을 쭉 펴서, 뒤꿈치가 바닥에 닿지 않게 내렸다가 다시 올리세요. 반대쪽도 똑같이 하고, 번갈아 반복합니다. 내릴 때 배꼽을 등에 붙인 힘이 풀리면 안 됩니다. 힘이 풀린다면 그만큼 아직 약하다는 뜻이니, 계속 연습하세요.</p>
-        </div>
-        <div class="seg">
-          <div class="sh"><span class="sn">STEP 03</span><span class="st">1:51 – 2:33</span></div>
-          <video class="video sm" controls playsinline preload="metadata" src="video/ex2-s3.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex2-s3.vtt" default></video>
-          <h4>한 발씩이 수월해지면, 무릎 사이에 베개 끼우기</h4>
-          <p>한 발씩 내리는 것이 여유로워지면, 두 발을 올리고 배꼽을 등에 붙인 채로 베개나 작은 물건을 무릎 사이에 끼우세요. 놓치지 않게 유지하면 배 쪽에 힘이 더 들어옵니다. 허벅지 안쪽 힘이 골반저근과 연결되어 있기 때문입니다.</p>
-        </div>
-        <div class="seg">
-          <div class="sh"><span class="sn">STEP 04</span><span class="st">2:33 – 3:09</span></div>
-          <video class="video sm" controls playsinline preload="metadata" src="video/ex2-s4.mp4"><track kind="subtitles" srclang="ko" label="한국어" src="video/ex2-s4.vtt" default></video>
-          <h4>두 발을 같이 내리기 (난이도 높음)</h4>
-          <p>무릎 사이에 물건을 끼운 채 배꼽에 힘을 주고, 두 발을 같이 내립니다. 뒤꿈치가 바닥에 닿지 않게 내렸다가 다시 올리세요. 많이 어렵습니다. 난이도가 더 높은 버전이니, 앞 단계가 충분히 편해진 뒤에 해 보세요.</p>
-        </div>
-      </div>
-      <div class="same good"><p>배꼽을 등에 붙인 힘이 끝까지 유지되면 잘하고 있는 겁니다.</p></div>
+      <p class="one">코어 힘을 유지한 채 다리를 내렸다 올리는 운동입니다. 앞의 '누워서 코어 잡기'를 먼저 해 보세요.</p>
+      <div class="pills"><span class="pill">횟수·세트 상관없음</span><span class="pill">할 수 있는 만큼</span></div>
+      <section class="step" aria-label="1단계 두 발 올리고 코어 잡기">
+        <div class="step-head"><span class="n">01</span><div><h4>두 발 올리고 코어 잡기</h4><p>시작 자세</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex2-s1.jpg"><source src="clips/ex2-s1.mp4" type="video/mp4"></video>
+        <p class="capt">두 발 올리고 코어 잡기 · 28초</p>
+        <ol class="do">
+          <li><span class="k">1</span><div><strong>두 발을 무릎 90도로 같이 올립니다.</strong></div></li>
+          <li><span class="k">2</span><div><strong>앞에서 한 것처럼 등을 바닥에 넓게 대고, 배꼽을 등 쪽으로 붙입니다.</strong></div></li>
+          <li><span class="k">3</span><div><strong>힘을 딱 유지합니다.</strong><small>숨을 쉬어 보면 갈비뼈에서만 호흡이 됩니다.</small></div></li>
+        </ol>
+        <div class="chk"><h5>다음 단계 전 확인</h5><p>배꼽을 등에 붙인 힘이 유지되고, 갈비뼈에서만 숨이 쉬어집니다.</p></div>
+      </section>
+      <section class="step" aria-label="2단계 한 발씩 내렸다 올리기">
+        <div class="step-head"><span class="n">02</span><div><h4>한 발씩 내렸다 올리기</h4><p>기본 동작</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex2-s2.jpg"><source src="clips/ex2-s2.mp4" type="video/mp4"></video>
+        <p class="capt">한 발씩 내렸다 올리기 · 80초</p>
+        <ol class="do">
+          <li><span class="k">1</span><div><strong>힘을 유지한 채 오른발부터 내립니다.</strong></div></li>
+          <li><span class="k">2</span><div><strong>발을 쭉 펴서, 뒤꿈치가 바닥에 닿지 않게 내렸다가 다시 올립니다.</strong></div></li>
+          <li><span class="k">3</span><div><strong>반대쪽도 똑같이 하고, 번갈아 반복합니다.</strong><small>횟수와 세트 수는 상관없이 할 수 있는 만큼 합니다.</small></div></li>
+        </ol>
+        <div class="chk"><h5>다음 단계 전 확인</h5><p>내릴 때도 배꼽을 등에 붙인 힘이 유지됩니다.</p></div>
+        <div class="avoid"><h5>주의</h5><p>내릴 때 그 힘이 풀리면 안 됩니다. 힘이 풀린다면 그만큼 약해져 있다는 뜻이니, 유지할 수 있을 때까지 연습합니다.</p></div>
+      </section>
+      <section class="step" aria-label="3단계 무릎 사이에 베개 끼우기">
+        <div class="step-head"><span class="n">03</span><div><h4>무릎 사이에 베개 끼우기</h4><p>한 단계 더</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex2-s3.jpg"><source src="clips/ex2-s3.mp4" type="video/mp4"></video>
+        <p class="capt">무릎 사이에 베개 끼우기 · 42초</p>
+        <ol class="do">
+          <li><span class="k">1</span><div><strong>하실 수 있는 만큼 하면서 개수를 늘려 갑니다.</strong><small>한 발씩이 여유로워지면 다음 단계입니다.</small></div></li>
+          <li><span class="k">2</span><div><strong>두 발을 올리고 배꼽을 등에 붙인 채, 베개나 작은 물건을 무릎 사이에 끼웁니다.</strong></div></li>
+          <li><span class="k">3</span><div><strong>떨어뜨리지 않게 유지합니다.</strong><small>허벅지 안쪽 힘이 골반저근과 연결되어 있어서, 배 쪽에 힘이 더 들어옵니다.</small></div></li>
+        </ol>
+        <div class="chk"><h5>다음 단계 전 확인</h5><p>물건을 끼우기 전보다 배 쪽에 힘이 더 들어옵니다.</p></div>
+      </section>
+      <section class="step" aria-label="4단계 두 발 같이 내리기">
+        <div class="step-head"><span class="n">04</span><div><h4>두 발 같이 내리기</h4><p>난이도 높음</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex2-s4.jpg"><source src="clips/ex2-s4.mp4" type="video/mp4"></video>
+        <p class="capt">두 발 같이 내리기 · 36초</p>
+        <ol class="do">
+          <li><span class="k">1</span><div><strong>무릎 사이에 물건을 끼운 채 배꼽에 힘을 줍니다.</strong></div></li>
+          <li><span class="k">2</span><div><strong>두 발을 같이 내립니다.</strong><small>뒤꿈치가 바닥에 닿지 않게 합니다.</small></div></li>
+          <li><span class="k">3</span><div><strong>다시 올립니다.</strong></div></li>
+        </ol>
+        <div class="chk"><h5>다음 단계 전 확인</h5><p>물건을 놓치지 않고, 배꼽을 등에 붙인 힘이 유지됩니다.</p></div>
+        <div class="avoid"><h5>주의</h5><p>많이 어려운 단계입니다. 난이도가 더 높은 버전이니, 앞 단계가 충분히 편해진 뒤에 해 보세요.</p></div>
+      </section>
+      <section class="step" aria-label="전체 영상">
+        <div class="step-head"><span class="n">▶</span><div><h4>전체 영상 한 번에 보기</h4><p>01~04단계를 이어 붙인 영상 · 3분 6초</p></div></div>
+        <video controls playsinline preload="none" poster="clips/ex2-full.jpg"><source src="clips/ex2-full.mp4" type="video/mp4"></video>
+      </section>
       <div class="stop"><b>이럴 땐 멈추세요</b><br>통증이 생기면 바로 쉬고, 계속되면 진료를 받으세요.</div>
     </div>
   </div>
@@ -315,19 +361,7 @@
   },{passive:true});
 </script>
 <script>
-document.querySelectorAll('video.video').forEach(function(v){
-  var w=document.createElement('div');w.className='vw';v.parentNode.insertBefore(w,v);w.appendChild(v);
-  var c=document.createElement('div');c.className='cap';w.appendChild(c);
-  var t=v.textTracks[0];if(!t)return;t.mode='hidden';
-  function show(){var a=[].slice.call(t.activeCues||[]).map(function(q){return q.text}).join(' ');c.innerHTML=a?'<span></span>':'';if(a)c.firstChild.textContent=a;}
-  t.addEventListener('cuechange',show);
-  function fs(on){t.mode=on?'showing':'hidden';c.style.display=on?'none':'';}
-  v.addEventListener('webkitbeginfullscreen',function(){fs(true)});v.addEventListener('webkitendfullscreen',function(){fs(false)});
-  document.addEventListener('fullscreenchange',function(){fs(document.fullscreenElement===v||document.fullscreenElement===w)});
-});
-</script>
-<script>
-(function(){var all=[].slice.call(document.querySelectorAll('video'));all.forEach(function(v){v.addEventListener('play',function(){all.forEach(function(o){if(o!==v&&!o.paused)o.pause();});});});})();
+document.addEventListener("play",function(e){document.querySelectorAll("video").forEach(function(v){if(v!==e.target)v.pause();});},true);
 </script>
 </body>
 </html>

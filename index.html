@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>행동바디 골반편 | 임신·출산 운동자료</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#3d5b68; --brand-dark:#28363d; --brand-light:#7b9097; --brand-pale:#eef2f4;
+    --ink:#16191c; --ink-2:#4a5560; --muted:#8a949c; --line:#e6eaec; --mark:#d9e8ee;
+    --warn:#a8452f; --warn-pale:#faeeea; --maxw:720px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#fff;color:var(--ink);
+    font-family:'Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+    font-size:16px;line-height:1.8;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;padding:0 .1em}
+
+  /* 상단 바 */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.96);
+    box-shadow:0 1px 0 var(--line);backdrop-filter:blur(6px)}
+  .nav .inner{display:flex;align-items:center;gap:1rem;height:64px;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .brand{display:flex;align-items:center;gap:.6rem}
+  .brand .mk{width:34px;height:34px;border-radius:9px;background:var(--brand);display:grid;place-items:center;
+    color:#fff;font-weight:900;font-size:.95rem;flex:none}
+  .brand b{font-size:1.02rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;display:block;white-space:nowrap}
+  .brand small{display:block;font-size:.62rem;letter-spacing:.14em;opacity:.55;font-weight:500;white-space:nowrap}
+  .nav .sp{flex:1}
+  .callbtn{background:#fff;color:var(--warn);border:1px solid #e3c2b8;font-weight:700;font-size:.82rem;
+    padding:.62rem 1rem;border-radius:8px;white-space:nowrap}
+
+  /* 첫 화면 */
+  .hero{position:relative;min-height:88svh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;
+    background:linear-gradient(180deg,rgba(22,25,28,.74),rgba(22,25,28,.56) 45%,rgba(22,25,28,.8)),
+               url('hero.jpg') center/cover no-repeat,#28363d}
+  .hero .inner{padding:7rem 24px 5rem;max-width:var(--maxw)}
+  .hero .eyebrow{font-size:.78rem;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:1.6rem;font-weight:600}
+  .hero h1{font-size:clamp(2.2rem,8.6vw,3.6rem);line-height:1.26;font-weight:800;letter-spacing:-.035em;margin:0 0 1.8rem}
+  .hero h1 .ser{display:inline-block;margin-top:.5rem;padding:.05em .45em;border:2px solid rgba(255,255,255,.85);border-radius:10px;font-size:.78em;letter-spacing:-.02em}
+  .hero p{font-size:clamp(.95rem,2.6vw,1.1rem);line-height:1.85;margin:0 auto;color:rgba(255,255,255,.9);font-weight:500;max-width:30em}
+  .hero .by{margin-top:2.2rem;font-size:.86rem;color:rgba(255,255,255,.7);font-weight:500}
+  .hero .by b{color:#fff}
+  .scrolldown{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);font-size:.66rem;letter-spacing:.3em;
+    color:rgba(255,255,255,.75);animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+  /* 섹션 공통 */
+  section{padding:4.6rem 0}
+  section.pale{background:var(--brand-pale)}
+  .kick{font-size:.72rem;letter-spacing:.26em;font-weight:700;color:var(--muted);margin-bottom:1.1rem;text-transform:uppercase}
+  h2.big{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.36;font-weight:800;letter-spacing:-.035em;margin:0 0 1.3rem}
+  .lead{color:var(--ink-2);font-size:1rem;margin:0 0 1.1rem}
+
+  /* 시작 전에 */
+  .same{margin:1.6rem 0 0;padding:1.4rem 1.6rem;background:var(--brand-pale);border-left:3px solid var(--brand);border-radius:0 8px 8px 0}
+  .same p{margin:0 0 .55rem;font-size:.97rem;color:var(--ink);font-weight:600}
+  .same p:last-child{margin:0}
+
+  /* 오늘의 운동 목록 */
+  .list{display:grid;gap:.9rem;margin-top:2rem}
+  .item{display:flex;align-items:center;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1.3rem 1.4rem}
+  .item .no{font-size:.72rem;letter-spacing:.2em;color:var(--brand);font-weight:800;min-width:2.2rem}
+  .item b{display:block;font-size:1.1rem;font-weight:800;letter-spacing:-.025em;line-height:1.4}
+  .item small{color:var(--muted);font-size:.82rem;font-weight:600}
+  .item .go{margin-left:auto;color:var(--brand-light);font-size:1.3rem}
+  .item.soon{background:var(--brand-pale);border-style:dashed}
+  .item.soon b{color:var(--muted)}
+
+  /* 운동 카드 */
+  .ex{background:#fff;border:1px solid var(--line);border-radius:6px;padding:2rem 1.5rem;scroll-margin-top:80px}
+  .ex .no{font-size:.72rem;letter-spacing:.2em;color:var(--brand);font-weight:800}
+  .ex h3{font-size:1.6rem;font-weight:800;margin:.4rem 0 .6rem;letter-spacing:-.035em;line-height:1.35}
+  .ex .one{color:var(--ink-2);margin:0 0 1.4rem}
+  .video{position:relative;aspect-ratio:16/9;background:linear-gradient(180deg,#34505c,#28363d);border-radius:6px;overflow:hidden;
+    display:grid;place-items:center;color:#d5e1e6}
+  .video .play{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}
+  .video .play::after{content:"";border-left:19px solid var(--brand);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+  .video em{position:absolute;bottom:.7rem;left:0;right:0;text-align:center;font-style:normal;font-size:.78rem;letter-spacing:.06em;opacity:.8}
+  .stats{display:flex;gap:2.4rem;margin:1.6rem 0 .4rem;flex-wrap:wrap}
+  .stats b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--brand-dark)}
+  .stats span{font-size:.8rem;color:var(--muted);font-weight:600}
+  .ol{margin:1.2rem 0 0;padding:0;list-style:none;counter-reset:s}
+  .ol li{counter-increment:s;display:flex;gap:.9rem;padding:.95rem 0;border-top:1px solid var(--line);font-size:.97rem;color:var(--ink-2)}
+  .ol li::before{content:counter(s,decimal-leading-zero);font-size:.72rem;letter-spacing:.14em;font-weight:800;color:var(--brand);padding-top:.35rem;flex:none}
+  .ph{color:var(--muted);font-style:italic}
+  .good{margin-top:1.2rem}
+  .stop{margin:.9rem 0 0;padding:1.2rem 1.4rem;background:var(--warn-pale);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;font-size:.93rem}
+  .stop b{color:var(--warn)}
+  .stack{display:grid;gap:1.4rem}
+
+
+  /* 전체 영상 + 구간별 따라하기 */
+  .lab{font-size:.72rem;letter-spacing:.2em;font-weight:800;color:var(--brand);margin:0 0 .7rem;text-transform:uppercase}
+  .lab small{letter-spacing:0;font-weight:500;color:var(--muted);font-size:.82rem;text-transform:none}
+  .full{margin-top:.4rem}
+  .segs-h{margin-top:2rem}
+  .segs{display:grid;gap:1.1rem}
+  .seg{border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.1rem 1.2rem}
+  .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+  .sn{font-size:.72rem;letter-spacing:.2em;font-weight:800;color:var(--brand)}
+  .st{font-size:.8rem;font-weight:700;color:var(--muted)}
+  .seg h4{margin:.9rem 0 .2rem;font-size:1.08rem;font-weight:800;letter-spacing:-.025em}
+  .seg p{margin:0;font-size:.95rem;color:var(--ink-2)}
+  .video.sm .play{width:48px;height:48px}
+  .video.sm .play::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
+
+  video.video{display:block;width:100%;background:#000;object-fit:contain}
+  /* 기록 */
+  .check{display:grid;gap:.7rem;margin-top:1.6rem}
+  .check label{display:flex;gap:.9rem;align-items:center;padding:1rem 1.2rem;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:.97rem;font-weight:600;color:var(--ink-2)}
+  .check input{width:20px;height:20px;accent-color:var(--brand)}
+
+  /* 응급 */
+  .rules{background:#fff;border:1px solid #e3c2b8;border-radius:8px;padding:1.7rem 1.8rem}
+  .rules h2{margin:0 0 1rem;font-size:1.25rem;font-weight:800;letter-spacing:-.03em;color:var(--warn)}
+  .rules ul{margin:0;padding-left:1.15rem;font-size:.95rem;color:var(--ink-2)}
+  .rules ul li{margin-bottom:.4rem}
+  .rules p{margin:1.1rem 0 0;font-weight:700;color:var(--ink)}
+
+  footer{padding:2.6rem 0 6rem;text-align:center;color:var(--muted);font-size:.8rem;background:var(--brand-dark)}
+  footer b{color:#fff}
+
+  /* 하단 메뉴 */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);padding:.55rem .8rem calc(.55rem + env(safe-area-inset-bottom))}
+  .bar div{max-width:var(--maxw);margin:0 auto;display:flex;gap:.5rem}
+  .bar a{flex:1;text-align:center;font-size:.82rem;font-weight:700;padding:.65rem 0;border-radius:8px;color:var(--ink-2);background:var(--brand-pale)}
+  .bar a.on{background:var(--brand);color:#fff}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="inner">
+  <a class="brand" href="#top"><span class="mk">행</span><span><b>행동바디</b><small>HAENGDONG BODY</small></span></a>
+  <span class="sp"></span>
+  <a class="callbtn" href="#sos">응급 안내</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="inner">
+    <div class="eyebrow">행동바디 운동자료 · 임신 · 출산 전후 몸을 위한</div>
+    <h1>행동바디<br><span class="ser">골반편</span></h1>
+    <p>임신과 출산을 지나온 몸을 위해, 오늘 해볼 동작만 모았습니다. 다 하지 않으셔도 되고, 한 번만 해 보고 쉬어도 충분합니다.</p>
+    <div class="by">물리치료사 <b>유호진 · 호나인</b> 이 직접 안내합니다</div>
+  </div>
+  <div class="scrolldown">SCROLL DOWN</div>
+</header>
+
+<section id="before">
+  <div class="wrap">
+    <div class="kick">Before you start</div>
+    <h2 class="big">시작하기 전에,<br><mark>이것만</mark> 기억해 주세요</h2>
+    <p class="lead">몸을 회복하느라 정말 애쓰고 계십니다. 오늘 할 수 있는 만큼만 하면 됩니다.</p>
+    <div class="same">
+      <p>출산 후 받은 안내를 먼저 따라 주세요. 수술·회음부 상처가 아프거나 합병증이 있었거나 운동 제한을 받았다면, 시작 전에 담당 의료진과 상의하세요.</p>
+      <p>아기를 안전한 곳에 눕힌 뒤, 통증 없이 가능한 동작만 해 보세요.</p>
+      <p>통증이 생기거나 출혈이 늘거나 질이 묵직하게 눌리는 느낌이 들면 중단하고 진료를 받으세요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pale" id="today">
+  <div class="wrap">
+    <div class="kick">Today's moves</div>
+    <h2 class="big">오늘의 운동</h2>
+    <p class="lead">위에서부터 순서대로 하시면 됩니다.</p>
+    <div class="list">
+      <a class="item" href="#ex1"><span class="no">01</span><span><b>누워서 코어 잡기</b><small>5분 안팎 · 가장 먼저</small></span><span class="go">›</span></a>
+      <a class="item" href="#ex2"><span class="no">02</span><span><b>데드버그</b><small>코어 잡기 다음</small></span><span class="go">›</span></a>
+      <div class="item soon"><span class="no">03</span><span><b>힙브릿지 (쉬운 버전)</b><small>다음 안내에서 만나요</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="moves">
+  <div class="wrap stack">
+    <div class="ex" id="ex1">
+      <div class="no">MOVE 01</div>
+      <h3>누워서 코어 잡기</h3>
+      <p class="one">배꼽을 등 쪽으로 붙이는 힘, 배 가로근을 잡는 연습입니다. 모든 운동의 첫 단계입니다.</p>
+      <div class="full">
+        <div class="lab">처음부터 끝까지 한 번에 보기</div>
+        <video class="video" controls playsinline preload="metadata" src="video/ex1-full.mp4"></video>
+      </div>
+      <div class="stats"><div><b>30초</b><span>유지 연습</span></div><div><b>계속</b><span>힘을 풀지 않기</span></div></div>
+      <div class="lab segs-h">구간별로 따라하기 <small>· 하나씩 보고 따라 해 보세요</small></div>
+      <div class="segs">
+        <div class="seg">
+          <div class="sh"><span class="sn">STEP 01</span><span class="st">0:17 – 0:50</span></div>
+          <video class="video sm" controls playsinline preload="metadata" src="video/ex1-s1.mp4"></video>
+          <h4>편하게 눕고, 척추를 바르게 맞추기</h4>
+          <p>침대나 매트에 편하게 누워주세요. 명치를 대각선 위쪽으로 살짝 올린다고 생각하면, 날개뼈와 등 전체가 바닥에 닿습니다. 등이 넓게 바닥에 닿은 상태에서 시작합니다.</p>
+        </div>
+        <div class="seg">
+          <div class="sh"><span class="sn">STEP 02</span><span class="st">0:50 – 1:01</span></div>
+          <video class="video sm" controls playsinline preload="metadata" src="video/ex1-s2.mp4"></video>
+          <h4>숨을 들이마시고 내쉬어 보기</h4>
+          <p>이 자세에서 숨을 들이마시면 배가 같이 늘어납니다. 숨을 내쉬면 배가 다시 쭉 들어갑니다.</p>
+        </div>
+        <div class="seg">
+          <div class="sh"><span class="sn">STEP 03</span><span class="st">1:01 – 1:38</span></div>
+          <video class="video sm" controls playsinline preload="metadata" src="video/ex1-s3.mp4"></video>
+          <h4>배꼽을 등 쪽으로 붙이기</h4>
+          <p>밥을 많이 먹어 나온 배를 숨긴다고 생각하고, 배꼽을 안으로 넣어 등 쪽에 붙이세요. 배 앞쪽뿐 아니라 옆구리까지 힘이 들어올 정도로 배꼽을 등 쪽으로 딱 내리고, 그 힘을 유지합니다.</p>
+        </div>
+        <div class="seg">
+          <div class="sh"><span class="sn">STEP 04</span><span class="st">1:38 – 2:27</span></div>
+          <video class="video sm" controls playsinline preload="metadata" src="video/ex1-s4.mp4"></video>
+          <h4>힘을 유지한 채로 숨 쉬기</h4>
+          <p>힘을 유지하면 숨이 갈비뼈(흉곽)에서만 쉬어집니다. 숨을 쉴 때도 배 가로근의 힘을 계속 유지하세요. 출산으로 배가 늘어나 이 근육이 약해져 있어서, 이것만 해도 30초가 힘들 수 있습니다. 이 힘을 유지하는 것이 첫 번째 운동입니다.</p>
+        </div>
+      </div>
+      <div class="same good"><p>숨을 쉬어도 배에서 힘이 풀리지 않고, 갈비뼈에서만 숨이 쉬어지면 잘하고 있는 겁니다.</p></div>
+      <div class="stop"><b>이럴 땐 멈추세요</b><br>통증이 생기면 바로 쉬고, 계속되면 진료를 받으세요.</div>
+    </div>
+
+    <div class="ex" id="ex2">
+      <div class="no">MOVE 02</div>
+      <h3>데드버그</h3>
+      <p class="one">코어 힘을 유지한 채 다리를 한쪽씩 내렸다 올리는 운동입니다. 횟수와 세트 수는 상관없이, 할 수 있는 만큼 하세요.</p>
+      <div class="full">
+        <div class="lab">처음부터 끝까지 한 번에 보기</div>
+        <video class="video" controls playsinline preload="metadata" src="video/ex2-full.mp4"></video>
+      </div>
+      <div class="stats"><div><b>가능한 만큼</b><span>횟수 · 세트</span></div><div><b>점점 늘리기</b><span>개수를 늘려 가세요</span></div></div>
+      <div class="lab segs-h">구간별로 따라하기 <small>· 하나씩 보고 따라 해 보세요</small></div>
+      <div class="segs">
+        <div class="seg">
+          <div class="sh"><span class="sn">STEP 01</span><span class="st">2:27 – 2:58</span></div>
+          <video class="video sm" controls playsinline preload="metadata" src="video/ex2-s1.mp4"></video>
+          <h4>두 발을 올리고 코어 잡기</h4>
+          <p>두 발을 무릎 90도로 같이 올리세요. 앞에서 한 것처럼 등을 바닥에 넓게 대고, 배꼽을 등 쪽으로 붙인 채 힘을 유지합니다. 숨을 쉬어 보면 흉곽에서만 호흡이 됩니다.</p>
+        </div>
+        <div class="seg">
+          <div class="sh"><span class="sn">STEP 02</span><span class="st">2:58 – 4:18</span></div>
+          <video class="video sm" controls playsinline preload="metadata" src="video/ex2-s2.mp4"></video>
+          <h4>한 발씩 내렸다 올리기</h4>
+          <p>힘을 유지한 채 오른발부터 내립니다. 발을 쭉 펴서, 뒤꿈치가 바닥에 닿지 않게 내렸다가 다시 올리세요. 반대쪽도 똑같이 하고, 번갈아 반복합니다. 내릴 때 배꼽을 등에 붙인 힘이 풀리면 안 됩니다. 힘이 풀린다면 그만큼 아직 약하다는 뜻이니, 계속 연습하세요.</p>
+        </div>
+        <div class="seg">
+          <div class="sh"><span class="sn">STEP 03</span><span class="st">4:18 – 5:00</span></div>
+          <video class="video sm" controls playsinline preload="metadata" src="video/ex2-s3.mp4"></video>
+          <h4>한 발씩이 수월해지면, 무릎 사이에 베개 끼우기</h4>
+          <p>한 발씩 내리는 것이 여유로워지면, 두 발을 올리고 배꼽을 등에 붙인 채로 베개나 작은 물건을 무릎 사이에 끼우세요. 놓치지 않게 유지하면 배 쪽에 힘이 더 들어옵니다. 허벅지 안쪽 힘이 골반저근과 연결되어 있기 때문입니다.</p>
+        </div>
+        <div class="seg">
+          <div class="sh"><span class="sn">STEP 04</span><span class="st">5:00 – 5:36</span></div>
+          <video class="video sm" controls playsinline preload="metadata" src="video/ex2-s4.mp4"></video>
+          <h4>두 발을 같이 내리기 (난이도 높음)</h4>
+          <p>무릎 사이에 물건을 끼운 채 배꼽에 힘을 주고, 두 발을 같이 내립니다. 뒤꿈치가 바닥에 닿지 않게 내렸다가 다시 올리세요. 많이 어렵습니다. 난이도가 더 높은 버전이니, 앞 단계가 충분히 편해진 뒤에 해 보세요.</p>
+        </div>
+      </div>
+      <div class="same good"><p>배꼽을 등에 붙인 힘이 끝까지 유지되면 잘하고 있는 겁니다.</p></div>
+      <div class="stop"><b>이럴 땐 멈추세요</b><br>통증이 생기면 바로 쉬고, 계속되면 진료를 받으세요.</div>
+    </div>
+  </div>
+</section>
+
+<section class="pale" id="log">
+  <div class="wrap">
+    <div class="kick">Check in</div>
+    <h2 class="big">해보시고,<br><mark>몸이 어떤지</mark> 알려주세요</h2>
+    <p class="lead">하고 나서 달라진 점이나 불편한 점을 호나인에게 편하게 말씀해 주세요. 다음 안내는 거기에 맞춰 드립니다.</p>
+    <div class="check">
+      <label><input type="checkbox"> 오늘 운동 01을 해봤습니다</label>
+      <label><input type="checkbox"> 오늘 운동 02를 해봤습니다</label>
+      <label><input type="checkbox"> 하는 동안 불편한 곳이 없었습니다</label>
+    </div>
+  </div>
+</section>
+
+<section id="sos">
+  <div class="wrap">
+    <div class="rules">
+      <h2>이럴 때는 즉시 진료를 받으세요</h2>
+      <ul>
+        <li>숨이 차거나 가슴이 아플 때</li>
+        <li>한쪽 다리가 심하게 붓거나 아플 때</li>
+        <li>38°C 이상 열이 날 때</li>
+        <li>심한 복통·두통이 계속될 때</li>
+        <li>한 시간에 패드 한 장 이상이 흠뻑 젖을 만큼 출혈이 있을 때</li>
+      </ul>
+      <p>바로 응급실로 가거나 119에 연락하세요.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>행동바디</b> · 물리치료사 유호진<br>이 안내는 일반적인 회복 운동 정보이며 진료를 대신하지 않습니다.</div>
+</footer>
+
+<nav class="bar"><div>
+  <a href="#before">시작 전</a><a href="#today">운동</a><a href="#log">기록</a><a href="#sos">응급</a>
+</div></nav>
+
+<script>
+  // 하단 메뉴: 지금 보는 구역 표시
+  var links=[].slice.call(document.querySelectorAll('.bar a'));
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1)});
+  addEventListener('scroll',function(){
+    var cur=null,y=scrollY+innerHeight*0.4;
+    ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});
+    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+  },{passive:true});
+</script>
+</body>
+</html>

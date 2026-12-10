@@ -111,8 +111,9 @@
   .vw{position:relative;border-radius:6px;overflow:hidden;background:#000}
   .vw video.video{border-radius:0}
   .vw .cap{position:absolute;left:0;right:0;bottom:13%;text-align:center;pointer-events:none;padding:0 .8rem}
-  .vw .cap span{display:inline-block;background:rgba(0,0,0,.62);color:#fff;font-size:.86rem;line-height:1.45;padding:.12rem .5rem;border-radius:3px;font-weight:600}
-  @media(min-width:700px){.vw .cap span{font-size:1.05rem}}
+  .vw .cap span{display:inline-block;background:rgba(0,0,0,.62);color:#fff;font-size:1.2rem;line-height:1.4;padding:.15rem .6rem;border-radius:3px;font-weight:600}
+  @media(min-width:700px){.vw .cap span{font-size:1.6rem}}
+  .video.sm+.cap span,.vw:has(.video.sm) .cap span{font-size:1rem}
   video.video{display:block;width:100%;background:#000;object-fit:contain}
   /* 기록 */
   .check{display:grid;gap:.7rem;margin-top:1.6rem}
